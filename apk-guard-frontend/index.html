@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="APK Guard - Educational APK Static Analysis Platform">
+    <title>APK Guard - APK Static Analysis</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    APK Guard
+                </h1>
+                <p class="tagline">Educational APK Static Analysis Platform</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Upload Section -->
+            <section id="upload-section" class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-icon">📱</div>
+                    <h2>Upload APK File</h2>
+                    <p class="upload-description">
+                        Upload an Android APK file for comprehensive static analysis.
+                        Only .apk files are accepted (max 100MB).
+                    </p>
+                    
+                    <div class="upload-form">
+                        <input 
+                            type="file" 
+                            id="apk-file-input" 
+                            accept=".apk" 
+                            class="file-input"
+                        >
+                        <label for="apk-file-input" class="file-label" id="file-label">
+                            <span class="file-icon">📂</span>
+                            <span class="file-text">Choose APK File</span>
+                        </label>
+                        
+                        <button id="upload-btn" class="btn btn-primary" disabled>
+                            Analyze APK
+                        </button>
+                    </div>
+                    
+                    <div id="upload-status" class="upload-status"></div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section (Hidden by default) -->
+            <section id="dashboard-section" class="dashboard-section" style="display: none;">
+                
+                <!-- Summary Card -->
+                <div class="summary-card">
+                    <h2>Analysis Summary</h2>
+                    <div id="summary-content" class="summary-content"></div>
+                </div>
+
+                <!-- Analysis Buttons -->
+                <div class="analysis-buttons">
+                    <button class="analysis-btn" data-section="info">
+                        <span class="btn-icon">ℹ️</span>
+                        <span class="btn-text">Information</span>
+                    </button>
+                    
+                    <button class="analysis-btn" data-section="permissions">
+                        <span class="btn-icon">🔐</span>
+                        <span class="btn-text">Permissions</span>
+                    </button>
+                    
+                    <button class="analysis-btn" data-section="code">
+                        <span class="btn-icon">💻</span>
+                        <span class="btn-text">Code Info</span>
+                    </button>
+                    
+                    <button class="analysis-btn" data-section="strings">
+                        <span class="btn-icon">🔗</span>
+                        <span class="btn-text">Strings</span>
+                    </button>
+                    
+                    <button class="analysis-btn" data-section="keys">
+                        <span class="btn-icon">🔑</span>
+                        <span class="btn-text">API Keys</span>
+                    </button>
+                    
+                    <button class="analysis-btn" data-section="resources">
+                        <span class="btn-icon">📦</span>
+                        <span class="btn-text">Resources</span>
+                    </button>
+                    
+                    <button class="analysis-btn" data-section="certificate">
+                        <span class="btn-icon">📜</span>
+                        <span class="btn-text">Certificate</span>
+                    </button>
+                </div>
+
+                <!-- Results Display -->
+                <div id="results-section" class="results-section"></div>
+
+                <!-- New Analysis Button -->
+                <div class="new-analysis">
+                    <button id="new-analysis-btn" class="btn btn-secondary">
+                        🔄 New Analysis
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>APK Guard v1.0.0 - Educational & Research Use Only</p>
+            <p class="footer-note">Static analysis only • No exploitation • No private data access</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
